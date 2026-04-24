@@ -1,0 +1,1 @@
+./build/compiler -c debug/hello.c -o debug/hello.koopa
