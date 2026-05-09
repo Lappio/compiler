@@ -8,10 +8,12 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include"AST.h"
 
 // 声明 lexer 函数和错误处理函数
 int yylex();
 void yyerror(std::unique_ptr<std::string> &ast, const char *s);
+
 using namespace std;
 
 %}
@@ -29,6 +31,12 @@ using namespace std;
 %union {
   std::string *str_val;
   int int_val;
+}
+//新增一个类型说明
+%union {
+  std::string *str_val;
+  int int_val;
+  BaseAST *ast_val;
 }
 
 // lexer 返回的所有 token 种类的声明
